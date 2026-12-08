@@ -1,56 +1,35 @@
-# Welcome to your Expo app 👋
+# SnapEat 🍽️
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A location-based restaurant finder that helps you quickly find the best places to eat nearby, by cuisine and budget.
 
-## Get started
+## What it does
+- Finds restaurants near your current location using the **Google Places API (New)**
+- Ranks results by **rating, then review volume**, so the most trusted places come first
+- Filters by **cuisine** (Italian, Japanese, Korean, Ramen, Cafe…) and **budget** (€ / €€ / €€€)
+- Restaurant detail screen with distance, rating and a sample menu
+- Handles loading, error and empty states
 
-1. Install dependencies
+## Tech stack
+- React Native + Expo (Expo Router)
+- TypeScript
+- Google Places API (New)
 
-   ```bash
-   npm install
-   ```
+## How I built it
+I built SnapEat with AI coding assistants (Claude) as my pair programmers. I used them to plan the app structure, scaffold screens and components, debug API calls and iterate quickly on the UI, while I made the product decisions: which data to use, how to rank results, and what the user actually needs.
 
-2. Start the app
+To keep costs at zero, I designed it **without a backend**: the app calls the Google Places API directly from the client, and the API key is kept in a local `.env` file that is not committed.
 
-   ```bash
-   npx expo start
-   ```
+## Project structure
+- `src/api/placesService.ts` – Google Places API calls
+- `src/hooks/useRestaurants.ts` – location + data fetching
+- `src/utils/ranking.ts` – ranking logic
+- `src/app/` – screens (home, explore, restaurant detail)
+- `src/components/` – UI components such as `RestaurantCard`
 
-In the output, you'll find options to open the app in a
+## Run it locally
+1. `npm install`
+2. Create a `.env` file with `GOOGLE_PLACES_API_KEY=your_key`
+3. `npx expo start`
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Note
+The menu on the detail screen is generated sample data for the prototype; restaurant data, ratings and reviews come from Google Places.
